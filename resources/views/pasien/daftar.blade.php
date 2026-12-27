@@ -6,14 +6,14 @@
                 <div class="card-body">
 
                     <h2 class="text-2xl font-bold text-center mb-6">
-                        🏥 Pendaftaran Poli
+                        Pendaftaran Poli
                     </h2>
 
                     {{-- Toast Success --}}
                     @if (session('message'))
                     <div id="toastSuccess" class="toast toast-top toast-end z-50">
                         <div class="alert alert-success shadow-lg">
-                            <span> {{ session('message') }}</span>
+                            <span>{{ session('message') }}</span>
                         </div>
                     </div>
                     @endif

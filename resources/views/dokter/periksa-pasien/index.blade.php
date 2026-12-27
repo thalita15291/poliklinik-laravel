@@ -8,15 +8,33 @@
     </div>
 
     {{-- Alert Flash Message --}}
-    @if (session('message'))
-    <div class="alert alert-{{ session('type') ?? 'success' }} mb-4 rounded-xl shadow-sm" role="alert">
-        <i class="fas fa-{{ session('type') == 'danger' ? 'circle-xmark' : 'circle-check' }}"></i>
-        <span>{{ session('message') }}</span>
-    </div>
+    @php
+        $flashMessage = session('message') ?? session('success');
+        $flashType = session('type') ?? 'success';
+        $isDanger = in_array($flashType, ['danger', 'error'], true);
+    @endphp
+
+    @if ($flashMessage)
+        <div class="alert mb-4 rounded-xl shadow-sm border {{ $isDanger ? 'border-red-200 bg-red-50 text-red-700' : 'alert-auto-dismiss border-green-200 bg-green-50 text-green-700' }}" role="alert">
+            <i class="fas {{ $isDanger ? 'fa-circle-xmark' : 'fa-circle-check' }}"></i>
+            <span>{{ $flashMessage }}</span>
+        </div>
+    @endif
+
+    {{-- Alert Error Validasi --}}
+    @if ($errors->any())
+        <div class="alert mb-4 rounded-xl shadow-sm border border-red-200 bg-red-50 text-red-700" role="alert">
+            <i class="fas fa-circle-xmark"></i>
+            <div>
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        </div>
     @endif
 
     {{-- Card --}}
-    <div class="card bg-base-100 shadow-md rounded-2 border">
+    <div class="card bg-base-100 shadow-md rounded-2xl border border-slate-200">
         <div class="card-body p-0">
 
             <div class="overflow-x-auto">
@@ -25,7 +43,7 @@
                     {{-- Head --}}
                     <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
                         <tr>
-                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">No</th>
                             <th class="px-6 py-4">Pasien</th>
                             <th class="px-6 py-4">Keluhan</th>
                             <th class="px-6 py-4">No Antrian</th>
@@ -43,7 +61,7 @@
                             </td>
 
                             <td class="px-6 py-4 font-semibold text-slate-800">
-                                {{ $dp->pasien->nama }}
+                                {{ $dp->pasien?->nama ?? '-' }}
                             </td>
 
                             <td class="px-6 py-4 text-slate-500">
@@ -89,13 +107,11 @@
 
     <script>
         setTimeout(() => {
-            const alert = document.querySelector('.alert');
-            if (alert) {
-                alert.classList.remove('show');
-                alert.classList.add('fade');
-                setTimeout(() => alert.remove(), 200);
-            }
-        }, 2000);
+            document.querySelectorAll('.alert-auto-dismiss').forEach((alert) => {
+                alert.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 4000);
     </script>
 
 </x-layouts.app>

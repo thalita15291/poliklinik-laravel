@@ -1,16 +1,33 @@
 <x-layouts.app title="Data Dokter">
 
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <h2 class="text-2xl font-bold text-slate-800">
             Data Dokter
         </h2>
 
-        <a href="{{ route('dokter.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 
-                  text-white rounded-xl text-sm font-semibold transition">
-            <i class="fas fa-plus text-sm"></i>
-            Tambah Dokter
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+            {{-- Export Excel --}}
+            <a href="{{ route('dokter.excel') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 
+                      text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-excel text-sm"></i>
+                Export Excel
+            </a>
+
+            {{-- Export PDF --}}
+            <a href="{{ route('dokter.pdf') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 
+                      text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Export PDF
+            </a>
+
+            {{-- Tambah Dokter --}}
+            <a href="{{ route('dokter.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 
+                      text-white rounded-xl text-sm font-semibold transition">
+                <i class="fas fa-plus text-sm"></i>
+                Tambah Dokter
+            </a>
+        </div>
     </div>
 
     {{-- Card Table --}}
@@ -59,8 +76,8 @@
                                 {{ $dokter->alamat ?? '-' }}
                             </td>
 
-                            <td class="px-6 py-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
                                     {{ $dokter->poli->nama_poli ?? 'Belum Dipilih' }}
                                 </span>
                             </td>

@@ -2,23 +2,18 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * @var list<string> $fillable
+     * @var list<string>
      */
     protected $fillable = [
         'nama',
@@ -29,7 +24,7 @@ class User extends Authenticatable
         'role',
         'id_poli',
         'email',
-        'password'
+        'password',
     ];
 
     /**
@@ -41,8 +36,6 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -61,5 +54,21 @@ class User extends Authenticatable
     public function jadwalPeriksas()
     {
         return $this->hasMany(JadwalPeriksa::class, 'id_dokter');
+    }
+
+    public static function generateNoRm(): string
+    {
+        $prefix = now()->format('Ym') . '-';
+
+        $lastNoRm = self::where('role', 'pasien')
+            ->where('no_rm', 'like', $prefix . '%')
+            ->orderByDesc('no_rm')
+            ->value('no_rm');
+
+        $nextNumber = $lastNoRm
+            ? ((int) substr($lastNoRm, strlen($prefix))) + 1
+            : 1;
+
+        return $prefix . str_pad((string) $nextNumber, 3, '0', STR_PAD_LEFT);
     }
 }
